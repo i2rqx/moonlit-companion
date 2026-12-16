@@ -1,4 +1,4 @@
-self.PRECACHE={"core":["/art/lake.webp","/art/portrait.webp","/art/tablet.webp","/assets/GLTFLoader-nKiatCEH.js","/assets/index-DNnvi0mu.css","/assets/index-DrS8oSgZ.js","/assets/three-BPo6XXg8.js","/assets/three-vrm.module-CLA6g6e9.js","/assets/vrmRig-Drgm9N7a.js","/icons/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/icons/maskable-512.png","/index.html","/manifest.webmanifest"],"models":["/models/companion-sample.vrm","/models/companion.vrm"],"version":"c4577eadfcf0bac7"};
+self.PRECACHE={"core":["./art/lake.webp","./art/portrait.webp","./art/tablet.webp","./assets/GLTFLoader-nKiatCEH.js","./assets/index-DNnvi0mu.css","./assets/index-DrS8oSgZ.js","./assets/three-BPo6XXg8.js","./assets/three-vrm.module-CLA6g6e9.js","./assets/vrmRig-Drgm9N7a.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"],"models":["./models/companion-sample.vrm","./models/companion.vrm"],"version":"c4577eadfcf0bac7"};
 // Vite prepends self.PRECACHE with the build hash and generated asset URLs.
 const { core, models, version } = self.PRECACHE
 const prefix = 'moonlit-shell-'
@@ -36,7 +36,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   // Chat POST requests, other origins, and unknown URLs never enter the cache.
   if (request.method !== 'GET' || url.origin !== self.location.origin) return
-  const path = url.pathname === '/' ? '/index.html' : url.pathname
+  const base = new URL('./', self.location).pathname
+  let path = url.pathname.startsWith(base) ? './' + url.pathname.slice(base.length) : url.pathname
+  if (path === './') path = './index.html'
   if (!files.has(path)) {
     if (path.endsWith('.vrm'))
       event.respondWith(fetch(request).catch(() => new Response(null, { status: 204 })))
