@@ -1,7 +1,7 @@
-self.PRECACHE={"core":["./art/lake.webp","./art/portrait.webp","./art/tablet.webp","./assets/GLTFLoader-B-Kxj1AT.js","./assets/index-DNnvi0mu.css","./assets/index-DsMyH2OH.js","./assets/three-D_e9MltK.js","./assets/three-vrm.module-QdunQwAG.js","./assets/vrmRig-c-GkoEay.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"],"models":["./models/companion-pro-evo.vrm"],"version":"4139a140237579d8-evo"};
+self.PRECACHE={"core":["./art/lake.webp","./art/portrait.webp","./art/tablet.webp","./assets/GLTFLoader-B-Kxj1AT.js","./assets/index-D3OT5m5u.js","./assets/index-DNnvi0mu.css","./assets/three-D_e9MltK.js","./assets/three-vrm.module-QdunQwAG.js","./assets/vrmRig-CcSOKg0q.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"],"models":["./models/companion-pro-evo2.vrm"],"version":"38b41b74f59d1eca-evo2"};
 // Vite prepends self.PRECACHE with the build hash and generated asset URLs.
 const { core, models, version } = self.PRECACHE
-const prefix = 'moonlit-shell-evo-'
+const prefix = 'moonlit-shell-'
 const name = prefix + version
 const files = new Set([...core, ...models])
 self.addEventListener('install', (event) => {
